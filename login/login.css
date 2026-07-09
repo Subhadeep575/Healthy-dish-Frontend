@@ -1,0 +1,182 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f8f5;
+    padding:20px;
+}
+
+.login-container{
+    width:100%;
+    max-width:1100px;
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.left-side{
+    background:linear-gradient(
+        135deg,
+        #f0fff4,
+        #dff7e4
+    );
+    padding:60px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.left-side h1{
+    font-size:42px;
+    color:#0ea52b;
+    margin-bottom:15px;
+}
+
+.left-side p{
+    /* color:#666; */
+    color:#0d9629;
+    font-weight: 600;
+    line-height:1.7;
+}
+
+.food-image{
+    margin-top:40px;
+}
+
+.food-image img{
+    width:100%;
+    max-width:350px;
+    border-radius:50%;
+    display:block;
+}
+
+.right-side{
+    padding:60px;
+}
+
+.right-side h2{
+    font-size:32px;
+    margin-bottom:30px;
+    color:#0ea52b;
+
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    font-size:14px;
+    font-weight:500;
+}
+
+.input-group input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    outline:none;
+}
+
+.password-box{
+    position:relative;
+}
+
+.password-box span{
+    position:absolute;
+    right:15px;
+    top:50%;
+    transform:translateY(-50%);
+    cursor:pointer;
+}
+
+.forgot{
+    display:block;
+    text-align:right;
+    margin-bottom:20px;
+    color:#0ea52b;
+    text-decoration:none;
+}
+
+.login-btn{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    background:#0ea52b;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.login-btn:hover{
+    background:#0b8a23;
+}
+
+.divider{
+    text-align:center;
+    margin:25px 0;
+    color:#777;
+}
+
+.social-login{
+    display:flex;
+    gap:15px;
+}
+
+.social-login button{
+    flex:1;
+    padding:12px;
+    border:1px solid #ddd;
+    background:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.signup-text{
+    text-align:center;
+    margin-top:25px;
+}
+
+.signup-text a{
+    color:#0ea52b;
+    font-weight:600;
+    text-decoration:none;
+}
+
+@media(max-width:768px){
+
+    .login-container{
+        grid-template-columns:1fr;
+    }
+
+    .left-side{
+        padding:40px;
+        text-align:center;
+    }
+
+    .food-image img{
+        margin:auto;
+    }
+
+    .right-side{
+        padding:40px 25px;
+    }
+
+}

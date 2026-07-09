@@ -1,0 +1,610 @@
+body {
+  margin: 0;
+
+  font-family: Poppins, sans-serif;
+
+  background: #f5f7f9;
+}
+
+.sidebar {
+  position: fixed;
+
+  left: 0;
+
+  top: 0;
+
+  width: 260px;
+
+  height: 100vh;
+
+  background: #0c5b34;
+
+  color: white;
+
+  padding: 25px;
+}
+
+.logo {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  margin-bottom: 45px;
+}
+
+.logo i {
+  font-size: 36px;
+}
+
+.logo h2 {
+  font-size: 34px;
+}
+
+.sidebar ul {
+  list-style: none;
+
+  padding: 0;
+}
+
+.sidebar li {
+  display: flex;
+
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  cursor: pointer;
+
+  margin-bottom: 10px;
+
+  transition: 0.3s;
+}
+
+.sidebar li:hover {
+  background: #198754;
+}
+.sidebar {
+  width: 240px;
+}
+.active {
+  background: #198754;
+}
+
+.logout {
+  margin-top: 60px;
+
+  color: #ffb3b3;
+}
+
+/* ===========================
+MAIN CONTENT
+=========================== */
+
+.main-content {
+  margin-left: 260px;
+
+  padding: 35px;
+}
+
+.top-header h1 {
+  color: #14532d;
+
+  font-size: 36px;
+}
+
+.top-header p {
+  color: #666;
+
+  margin-top: 6px;
+}
+
+/* Dashboard Cards */
+
+.dashboard-cards {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px; /* 25px ya 30px se kam */
+}
+
+.dashboard-card {
+  background: white;
+  border-radius: 18px;
+  min-height: 220px;
+  padding: 30px;
+  text-align: center;
+  border-top: 5px solid #16a34a;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: 0.35s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.dashboard-card i {
+  width: 70px;
+  height: 70px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+
+  font-size: 30px;
+
+  margin-bottom: 18px;
+}
+
+.dashboard-card h2 {
+  font-size: 34px;
+
+  color: #14532d;
+}
+
+.dashboard-card p {
+  color: #777;
+
+  margin-top: 8px;
+}
+
+@media (max-width: 1100px) {
+  .dashboard-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    margin-left: 0;
+  }
+
+  .dashboard-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: relative;
+
+    width: 100%;
+
+    height: auto;
+  }
+}
+
+/* ===========================
+Recent Users
+=========================== */
+
+.recent-users {
+  margin-top: 40px;
+
+  background: #ffffff;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.section-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  color: #14532d;
+}
+
+.section-header button {
+  background: #16a34a;
+
+  color: white;
+
+  border: none;
+
+  padding: 10px 18px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+th {
+  background: #f3f4f6;
+
+  padding: 15px;
+
+  text-align: left;
+}
+
+td {
+  padding: 15px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.status {
+  padding: 6px 14px;
+
+  border-radius: 20px;
+
+  color: white;
+
+  font-size: 14px;
+}
+
+.active {
+  background: #16a34a;
+}
+
+.inactive {
+  background: #ef4444;
+}
+
+/* ===========================
+BOTTOM GRID
+=========================== */
+
+.bottom-grid {
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 25px;
+
+  margin-top: 35px;
+}
+
+/* Activities */
+
+.activities-card,
+.quick-actions {
+  background: #fff;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.activities-card h2,
+.quick-actions h2 {
+  color: #14532d;
+
+  margin-bottom: 20px;
+}
+
+.activity-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #eee;
+}
+
+.activity-item:last-child {
+  border-bottom: none;
+}
+
+.activity-item i {
+  width: 50px;
+
+  height: 50px;
+
+  border-radius: 50%;
+
+  background: #dcfce7;
+
+  color: #16a34a;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  font-size: 20px;
+}
+
+.activity-item h4 {
+  color: #14532d;
+
+  margin-bottom: 4px;
+}
+
+.activity-item p {
+  color: #777;
+
+  font-size: 14px;
+}
+
+/* Quick Buttons */
+
+.quick-actions button {
+  width: 100%;
+
+  margin-bottom: 15px;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: #16a34a;
+
+  color: white;
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.quick-actions button:hover {
+  background: #15803d;
+
+  transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================
+USER MANAGEMENT
+=================================== */
+
+.user-management {
+  margin-top: 40px;
+
+  background: #fff;
+
+  border-radius: 18px;
+
+  padding: 25px;
+
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.search-box {
+  margin: 20px 0;
+}
+
+.search-box input {
+  width: 320px;
+
+  padding: 12px 15px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  outline: none;
+}
+
+.user-table {
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+.user-table th {
+  background: #f3f4f6;
+
+  padding: 14px;
+
+  text-align: left;
+}
+
+.user-table td {
+  padding: 14px;
+
+  border-bottom: 1px solid #eee;
+}
+
+.edit-btn {
+  background: #16a34a;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-right: 8px;
+}
+
+.delete-btn {
+  background: #ef4444;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+}
+
+.block-btn {
+  background: #f59e0b;
+
+  color: white;
+
+  border: none;
+
+  padding: 8px 14px;
+
+  border-radius: 8px;
+
+  cursor: pointer;
+
+  margin-right: 8px;
+}
+
+.block-btn:hover {
+  background: #d97706;
+}
+
+/* ===========================
+   ADD USER MODAL
+=========================== */
+
+.modal {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: none;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 999;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-box {
+  width: 430px;
+
+  background: white;
+
+  border-radius: 18px;
+
+  padding: 30px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+  animation: popup 0.25s;
+}
+
+.modal-box h2 {
+  color: #065f36;
+}
+
+.modal-box input,
+.modal-box select {
+  padding: 13px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+}
+
+.modal-buttons {
+  display: flex;
+
+  gap: 10px;
+}
+
+#saveUser {
+  flex: 1;
+
+  background: #16a34a;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+#closeModal {
+  flex: 1;
+
+  background: #ef4444;
+
+  color: white;
+
+  border: none;
+
+  padding: 12px;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+
+    opacity: 1;
+  }
+}
+
+.status.blocked {
+  color: #fee2e2;
+
+  background: #dc2626;
+}
+
+a{
+    color: inherit;
+    text-decoration-line: none;
+
+}

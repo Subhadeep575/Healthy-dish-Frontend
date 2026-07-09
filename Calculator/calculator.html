@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Healthy dish | Smart Health Calculator</title>
+
+    <!-- Google Font -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="calculator.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="../config.js" defer></script>
+    <script src="calculator.js" defer></script>
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- ========================= -->
+      <!-- HEADER -->
+      <!-- ========================= -->
+
+      <header class="header">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <div class="logo-text">
+            <h1>Healthy dish</h1>
+
+            <p>Healthy. Natural. Smart.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================= -->
+      <!-- MAIN -->
+      <!-- ========================= -->
+
+      <main class="calculator-section">
+        <!-- Leaf -->
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png"
+          alt=""
+          class="leaf-decoration"
+        />
+
+        <!-- TITLE -->
+
+        <h2 class="page-title">Smart Health Calculator</h2>
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+          <a href="../"> Home </a>
+
+          <span>
+            <i class="fa-solid fa-angle-right"></i>
+          </span>
+
+          <p>Calculator</p>
+        </div>
+
+        <!-- ========================= -->
+        <!-- TOP GRID -->
+        <!-- ========================= -->
+
+        <div class="top-grid">
+          <!-- LEFT SIDE -->
+
+          <div class="calculator-card">
+            <h3>Personal Health Calculator</h3>
+
+            <!-- Personal Information -->
+
+            <div class="calc-block">
+              <h4>Personal Information</h4>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Full Name</label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter your full name"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label>Age</label>
+                  <input type="number" id="age" placeholder="22" />
+                </div>
+
+                <div class="form-group">
+                  <label>Gender</label>
+
+                  <select id="gender">
+                    <option>Male</option>
+                    <option>Female</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Activity Level</label>
+
+                  <select id="activity">
+                    <option>Sedentary</option>
+                    <option>Moderate</option>
+                    <option>Active</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Body Details -->
+
+            <div class="calc-block">
+              <h4>Body Details</h4>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Height (cm)</label>
+                  <input type="number" id="height" placeholder="170" />
+                </div>
+
+                <div class="form-group">
+                  <label>Weight (kg)</label>
+                  <input type="number" id="weight" placeholder="65" />
+                </div>
+
+                <div class="form-group">
+                  <label>Goal</label>
+
+                  <select id="goal">
+                    <option>Weight Loss</option>
+                    <option>Weight Gain</option>
+                    <option>Maintenance</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <button class="calculate-btn" id="calculateBtn">
+              <i class="fa-solid fa-heart-pulse"></i>
+
+              Calculate Health Report
+            </button>
+          </div>
+
+          <!-- RIGHT SIDE -->
+
+          <div class="info-panel">
+            <div class="illustration-box">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt=""
+              />
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> BMI Analysis </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Calorie Requirement </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Protein Target </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Sustainable Alternatives </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <section class="replacement-section">
+          <div class="replacement-card">
+            <h3>AI Protein Replacement Calculator</h3>
+
+            <p>
+              Select a non-vegetarian food and enter its quantity. Our
+              AI-powered calculator will calculate the exact vegetarian quantity
+              required to provide approximately the same amount of protein.
+            </p>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Non-Veg Food</label>
+
+                <select id="food"></select>
+              </div>
+
+              <div class="form-group">
+                <label>Quantity (grams)</label>
+
+                <input
+                  type="number"
+                  id="quantity"
+                  value="100"
+                  min="1"
+                  placeholder="Enter quantity in grams"
+                />
+              </div>
+            </div>
+
+            <button class="calculate-btn" id="convertBtn">
+              <i class="fa-solid fa-repeat"></i>
+
+              Convert to Vegetarian
+            </button>
+          </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- RESULT CARDS -->
+        <!-- ========================= -->
+
+        <div class="loading-box" id="loadingBox">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+
+          <h3>Analyzing Your Health...</h3>
+
+          <p>Please wait while we calculate your report.</p>
+        </div>
+        <section class="results-section" id="resultSection">
+          <h3>Your Results</h3>
+
+          <!-- Greeting -->
+          <div class="greeting-card">
+            <h2 id="greetingText">Hello Subhadeep 👋</h2>
+
+            <p id="userInfo">
+              Age: <span id="summaryAge"></span> | Goal:
+              <span id="summaryGoal"></span>
+            </p>
+
+            <h3>Your Health Report is Ready ✅</h3>
+
+            <p>Your personalized health report has been generated.</p>
+          </div>
+
+          <!-- Result Cards -->
+
+          <div class="result-grid">
+            <div class="result-card">
+              <h4>BMI</h4>
+
+              <span id="bmiValue">0</span>
+
+              <p id="bmiCategory">-</p>
+            </div>
+
+            <div class="result-card">
+              <h4>Calories</h4>
+
+              <span id="calorieValue">0</span>
+
+              <p>kcal/day</p>
+            </div>
+
+            <div class="result-card">
+              <h4>Protein</h4>
+
+              <span id="proteinValue">0</span>
+
+              <p>Daily Target</p>
+            </div>
+
+            <div class="result-card">
+              <h4>Vegetarian Replacement</h4>
+
+              <span id="alternativeValue">-</span>
+
+              <p>Equivalent Protein Source</p>
+            </div>
+          </div>
+          <!-- Eco Card -->
+          <!-- <div class="alternative-card">
+            <h4>Environmental Benefits 🌱</h4>
+
+            <p id="ecoBenefit"></p>
+          </div> -->
+        </section>
+
+        <!-- ========================= -->
+        <!-- POPULAR CONVERSIONS -->
+        <!-- ========================= -->
+
+        <section class="conversion-section">
+          <h3>🤖 AI Protein Conversion Report</h3>
+
+          <p class="section-description">
+            Compare nutrition values and discover the best vegetarian
+            replacement with AI-powered recommendations.
+          </p>
+
+          <div
+            class="conversion-result-grid"
+            id="converterResult"
+            style="display: none"
+          >
+            <!-- ===================================== -->
+            <!-- AI NUTRITION COMPARISON -->
+            <!-- ===================================== -->
+
+            <section
+              class="comparison-section"
+              id="comparisonSection"
+              style="display: none"
+            >
+              <h2 class="section-title">🤖 AI Nutrition Comparison</h2>
+              <p class="section-subtitle">
+                Compare your selected non-vegetarian food with its vegetarian
+                equivalent.
+              </p>
+              <div class="comparison-card">
+                <div class="food-box">
+                  <div class="food-icon" id="nonVegIcon">🍗</div>
+
+                  <h3 id="compareNonVeg">Chicken Breast</h3>
+
+                  <span id="compareInputQty"> 200 g </span>
+                </div>
+
+                <div class="compare-arrow">
+                  <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                </div>
+
+                <div class="food-box">
+                  <div class="food-icon" id="vegIcon">🌱</div>
+
+                  <h3 id="compareVeg">Soya Chunks</h3>
+
+                  <span id="compareVegQty"> 119 g </span>
+                </div>
+              </div>
+            </section>
+
+            <section
+              class="nutrition-table-section"
+              id="nutritionTableSection"
+              style="display: none"
+            >
+              <h2 class="section-title">Nutrition Comparison</h2>
+
+              <table class="nutrition-table">
+                <thead>
+                  <tr>
+                    <th>Nutrient</th>
+
+                    <th>Non-Veg</th>
+
+                    <th>Vegetarian</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td>Protein</td>
+                    <td id="tableProteinNV">0 g</td>
+                    <td id="tableProteinVeg">0 g</td>
+                  </tr>
+
+                  <tr>
+                    <td>Calories</td>
+                    <td id="tableCalorieNV">0 kcal</td>
+                    <td id="tableCalorieVeg">0 kcal</td>
+                  </tr>
+
+                  <tr>
+                    <td>Fat</td>
+                    <td id="tableFatNV">0 g</td>
+                    <td id="tableFatVeg">0 g</td>
+                  </tr>
+
+                  <tr>
+                    <td>Carbohydrates</td>
+                    <td id="tableCarbsNV">0 g</td>
+                    <td id="tableCarbsVeg">0 g</td>
+                  </tr>
+
+                  <tr>
+                    <td>Fiber</td>
+                    <td id="tableFiberNV">0 g</td>
+                    <td id="tableFiberVeg">0 g</td>
+                  </tr>
+
+                  <tr>
+                    <td>Iron</td>
+                    <td id="tableIronNV">0 mg</td>
+                    <td id="tableIronVeg">0 mg</td>
+                  </tr>
+
+                  <tr>
+                    <td>Calcium</td>
+                    <td id="tableCalciumNV">0 mg</td>
+                    <td id="tableCalciumVeg">0 mg</td>
+                  </tr>
+
+                  <tr>
+                    <td>Vitamin B12</td>
+                    <td id="tableB12NV">0 µg</td>
+                    <td id="tableB12Veg">0 µg</td>
+                  </tr>
+                </tbody>
+              </table>
+            </section>
+
+            <section
+              class="recommendation-section"
+              id="recommendationSection"
+              style="display: none"
+            >
+              <h2 class="section-title">🤖 AI Recommendation</h2>
+
+              <div class="recommendation-card">
+                <p id="aiRecommendation">
+                  Your personalized recommendation will appear here.
+                </p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- ENVIRONMENT -->
+        <!-- ========================= -->
+
+        <section class="eco-section">
+          <div class="eco-card">
+            <h4>🌱 Environmental Benefits</h4>
+
+            <p id="ecoBenefit"></p>
+            <ul>
+              <li>Lower carbon footprint</li>
+
+              <li>Less water consumption</li>
+
+              <li>Sustainable food choices</li>
+
+              <li>Better environmental impact</li>
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <!-- FOOTER SAME AS OTHER PAGES -->
+    </div>
+  </body>
+</html>

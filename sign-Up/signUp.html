@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy dish Sign Up</title>
+
+    <link rel="stylesheet" href="signup.css" />
+    <script src="../config.js" defer></script>
+    <script src="signup.js" defer></script>
+  </head>
+  <body>
+    <div class="signup-container">
+      <!-- Left Side -->
+
+      <div class="left-side">
+        <h1>Join Healthy dish Today!</h1>
+
+        <p>
+          Create your account and get started with personalized diet
+          recommendations and healthy food alternatives.
+        </p>
+
+        <div class="food-image">
+          <!-- <img src="./image.png" alt=""> -->
+          <!-- <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=700" alt=""> -->
+        </div>
+      </div>
+
+      <!-- Right Side -->
+
+      <div class="right-side">
+        <h2>Sign Up</h2>
+
+        <form id="signupForm">
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" />
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="password"
+                placeholder="Create password"
+              />
+              <span id="showPass">👁</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label>Confirm Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="confirmPassword"
+                placeholder="Confirm password"
+              />
+              <span id="showConfirm">👁</span>
+            </div>
+          </div>
+
+          <div class="checkbox">
+            <input type="checkbox" id="agree" />
+
+            <label for="agree">
+              I agree to the
+              <a href="#">Terms & Conditions</a>
+              and
+              <a href="#">Privacy Policy</a>
+            </label>
+          </div>
+
+          <button type="submit" class="signup-btn">Sign Up</button>
+        </form>
+
+        <p class="login-link">
+          Already have an account?
+          <a href="../login/login.html">Login</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

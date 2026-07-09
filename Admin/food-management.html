@@ -1,0 +1,133 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Food Database | Healthy dish</title>
+
+    <link rel="stylesheet" href="food-management.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <script src="../config.js" defer></script>
+    <script src="food-management.js" defer></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Food Database</h1>
+
+        <p>Manage all foods used in Healthy dish</p>
+      </header>
+
+      <!-- Toolbar -->
+
+      <section class="toolbar">
+        <input type="text" id="searchFood" placeholder="Search food..." />
+
+        <select id="categoryFilter">
+          <option value="All">All Categories</option>
+
+          <option>Fruit</option>
+
+          <option>Vegetable</option>
+
+          <option>Dairy</option>
+
+          <option>Grains</option>
+
+          <option>Protein</option>
+        </select>
+
+        <button id="addFoodBtn">
+          <i class="fa-solid fa-plus"></i>
+
+          Add Food
+        </button>
+      </section>
+
+      <!-- Table -->
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Image</th>
+
+              <th>Name</th>
+
+              <th>Category</th>
+
+              <th>Calories</th>
+
+              <th>Protein</th>
+
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="foodTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ==========================
+      ADD FOOD MODAL
+    ========================== -->
+
+    <div class="modal" id="foodModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Add New Food</h2>
+
+          <span class="close-modal">&times;</span>
+        </div>
+
+        <form id="foodForm">
+          <div class="input-group">
+            <label>Food Name</label>
+
+            <input type="text" id="foodName" />
+          </div>
+
+          <div class="input-group">
+            <label>Category</label>
+
+            <select id="foodCategory">
+              <option>Fruit</option>
+              <option>Vegetable</option>
+              <option>Dairy</option>
+              <option>Grains</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label>Calories</label>
+
+            <input type="number" id="foodCalories" />
+          </div>
+
+          <div class="input-group">
+            <label>Protein</label>
+
+            <input type="number" id="foodProtein" />
+          </div>
+
+          <div class="input-group">
+            <label>Image URL</label>
+
+            <input type="text" id="foodImage" />
+          </div>
+
+          <button type="submit" class="save-food-btn">Save Food</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

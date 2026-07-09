@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Healthy dish | User Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="dashboard.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../config.js" defer></script>
+    <script src="dashboard.js" defer></script>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- ===========================
+         SIDEBAR
+    ============================ -->
+
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-leaf"></i>
+
+          <h2>Healthy dish</h2>
+        </div>
+
+        <ul>
+          <li class="active">
+            <i class="fa-solid fa-house"></i>
+
+            Dashboard
+          </li>
+
+          <li>
+            <i class="fa-solid fa-calculator"></i>
+
+            <a href="../Calculator/calculator.html">Calculator</a>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-utensils"></i>
+
+            <a href="../Diet-Recommendation/diet.html">Diet Recommendation</a>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-apple-whole"></i>
+
+            <a href="../Nutrition/nutrition.html">Nutrition</a>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-user"></i>
+
+            <a href="./Profile/profile.html">Profile</a>
+          </li>
+
+          <li id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Logout
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ===========================
+         MAIN CONTENT
+    ============================ -->
+
+      <main class="main-content">
+        <!-- HEADER -->
+
+        <header class="top-header">
+          <div>
+            <h1 id="welcomeName">Hello 👋</h1>
+
+            <p>Welcome back to Healthy dish Dashboard</p>
+          </div>
+        </header>
+
+        <!-- WELCOME CARD -->
+
+        <section class="welcome-card">
+          <div>
+            <h2>Stay Healthy 🌿</h2>
+
+            <p>
+              Track your nutrition, health reports and personalized diet plans
+              in one place.
+            </p>
+          </div>
+
+          <i class="fa-solid fa-heart-pulse"></i>
+        </section>
+
+        <!-- ===========================
+HEALTH SUMMARY
+=========================== -->
+
+        <section class="summary-section">
+          <div class="summary-card">
+            <div class="summary-icon">
+              <i class="fa-solid fa-heart-pulse"></i>
+            </div>
+
+            <div>
+              <h4>BMI</h4>
+
+              <h2 id="bmiValue">22.8</h2>
+
+              <p>Healthy</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <i class="fa-solid fa-fire"></i>
+            </div>
+
+            <div>
+              <h4>Calories</h4>
+
+              <h2 id="calorieValue">2100</h2>
+
+              <p>kcal / day</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <i class="fa-solid fa-drumstick-bite"></i>
+            </div>
+
+            <div>
+              <h4>Protein</h4>
+
+              <h2 id="proteinValue">85 g</h2>
+
+              <p>Daily Intake</p>
+            </div>
+          </div>
+
+          <div class="summary-card">
+            <div class="summary-icon">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+
+            <div>
+              <h4>Goal</h4>
+
+              <h2 id="goalValue">Weight Loss</h2>
+
+              <p>Your Target</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===========================
+     QUICK ACTIONS
+=========================== -->
+
+        <section class="quick-actions">
+          <h2 class="section-title">Quick Actions</h2>
+
+          <div class="action-grid">
+            <div
+              class="action-card"
+              onclick="location.href = '../Calculator/calculator.html'"
+            >
+              <i class="fa-solid fa-calculator"></i>
+
+              <h3>Calculator</h3>
+
+              <p>Calculate nutrition and food quantity.</p>
+            </div>
+
+            <div
+              class="action-card"
+              onclick="location.href = '../Diet-Recommendation/diet.html'"
+            >
+              <i class="fa-solid fa-utensils"></i>
+
+              <h3>Diet Recommendation</h3>
+
+              <p>Generate your personalized diet plan.</p>
+            </div>
+
+            <div
+              class="action-card"
+              onclick="location.href = '../Nutrition/nutrition.html'"
+            >
+              <i class="fa-solid fa-apple-whole"></i>
+
+              <h3>Nutrition</h3>
+
+              <p>Search foods and nutrition details.</p>
+            </div>
+
+            <div class="action-card" id="downloadReport">
+              <i class="fa-solid fa-file-pdf"></i>
+
+              <h3>Download Report</h3>
+
+              <p>Download your latest health report.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===========================
+        RECENT ACTIVITY
+        =========================== -->
+
+        <section class="recent-section">
+          <h2 class="section-title">Recent Activity</h2>
+
+          <div class="activity-list" id="activityList">
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-utensils"></i>
+              </div>
+
+              <div class="activity-content"></div>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-apple-whole"></i>
+              </div>
+
+              <div class="activity-content">
+                <h4>Nutrition Search</h4>
+
+                <p>Banana Nutrition</p>
+              </div>
+
+              <span>2 hrs ago</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+
+              <div class="activity-content">
+                <h4>Calculator Used</h4>
+
+                <p>Chicken → Paneer Conversion</p>
+              </div>
+
+              <span>Yesterday</span>
+            </div>
+
+            <div class="activity-item">
+              <div class="activity-icon">
+                <i class="fa-solid fa-right-to-bracket"></i>
+              </div>
+
+              <div class="activity-content">
+                <h4>Login</h4>
+
+                <p>Dashboard Accessed</p>
+              </div>
+
+              <span>Yesterday</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PART 2 me Summary Cards aayenge -->
+      </main>
+    </div>
+  </body>
+</html>

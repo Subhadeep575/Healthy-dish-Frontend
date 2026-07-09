@@ -1,0 +1,205 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+a{
+  text-decoration-line: none;
+  color: inherit;
+}
+
+/* ================= Sidebar ================= */
+
+.sidebar {
+  width: 260px;
+  background: #0f5d2f;
+  color: white;
+  padding: 25px 20px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+}
+
+.logo i {
+  font-size: 30px;
+}
+
+.logo h2 {
+  font-size: 32px;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar ul li a {
+  text-decoration: none;
+  color: white;
+  width: 100%;
+}
+
+.sidebar ul li:hover,
+.sidebar ul li.active {
+  background: #1ea84a;
+}
+
+/* ================= Main ================= */
+
+.main-content {
+  flex: 1;
+  padding: 35px;
+}
+
+header {
+  margin-bottom: 25px;
+}
+
+header h1 {
+  color: #0f5d2f;
+  font-size: 34px;
+}
+
+header p {
+  color: #666;
+  margin-top: 6px;
+}
+
+/* ================= Card ================= */
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card h2 {
+  color: #0f5d2f;
+  margin-bottom: 25px;
+}
+
+/* ================= Grid ================= */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.full-width {
+  grid-column: 1/-1;
+}
+
+/* ================= Inputs ================= */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #333;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  border-color: #1ea84a;
+  box-shadow: 0 0 0 3px rgba(30, 168, 74, 0.15);
+}
+
+textarea {
+  resize: none;
+}
+
+/* ================= Button ================= */
+
+.save-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: #1ea84a;
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.save-btn:hover {
+  background: #148638;
+}
+
+.save-btn i {
+  margin-right: 10px;
+}
+
+/* ================= Mobile ================= */
+
+@media (max-width: 900px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 28px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}

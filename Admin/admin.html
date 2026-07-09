@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Healthy dish | Admin Dashboard</title>
+
+    <!-- Google Font -->
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="admin.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../config.js" defer></script>
+    <script src="admin.js" defer></script>
+  </head>
+  <body>
+    <div class="sidebar">
+      <div class="logo">
+        <i class="fa-solid fa-leaf"></i>
+
+        <h2>Healthy dish</h2>
+      </div>
+
+      <ul>
+        <li class="active">
+          <i class="fa-solid fa-chart-line"></i>
+
+          Dashboard
+        </li>
+
+        <li>
+          <i class="fa-solid fa-users"></i>
+
+          User Management
+        </li>
+
+        <a href="food-management.html">
+          <li>
+            <i class="fa-solid fa-carrot"></i>
+
+            Food Database
+          </li>
+        </a>
+
+        <a href="../Calculator/calculator.html">
+          <li>
+            <i class="fa-solid fa-repeat"></i>
+            Conversion
+          </li>
+        </a>
+
+        <a href="../Nutrition/nutrition.html">
+          <li>
+            <i class="fa-solid fa-seedling"></i>
+            Nutrition
+          </li>
+        </a>
+
+        <a href="../Diet-Recommendation/diet.html">
+          <li>
+            <i class="fa-solid fa-utensils"></i>
+            Diet Plans
+          </li>
+        </a>
+
+        <li>
+          <i class="fa-solid fa-comments"></i>
+          Feedback
+        </li>
+
+        <li>
+          <i class="fa-solid fa-chart-column"></i>
+
+          Reports
+        </li>
+
+        <li class="logout" id="logoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+
+          Logout
+        </li>
+      </ul>
+    </div>
+
+    <!-- ===========================
+    MAIN CONTENT
+    =========================== -->
+
+    <div class="main-content">
+      <header class="top-header">
+        <div>
+          <h1>Hello Admin 👋</h1>
+
+          <p>Welcome back to Healthy dish Admin Dashboard</p>
+        </div>
+      </header>
+
+      <!-- Dashboard Cards -->
+
+      <section class="dashboard-cards">
+        <div class="dashboard-card">
+          <i class="fa-solid fa-users"></i>
+
+          <h2 id="totalUsers">245</h2>
+
+          <p>Total Users</p>
+        </div>
+
+        <div class="dashboard-card">
+          <i class="fa-solid fa-carrot"></i>
+
+          <h2 id="totalFoods">310</h2>
+
+          <p>Food Database</p>
+        </div>
+
+        <div class="dashboard-card">
+          <i class="fa-solid fa-utensils"></i>
+
+          <h2 id="totalPlans">126</h2>
+
+          <p>Diet Plans</p>
+        </div>
+
+        <div class="dashboard-card">
+          <i class="fa-solid fa-comments"></i>
+
+          <h2 id="totalFeedback">52</h2>
+
+          <p>Feedback</p>
+        </div>
+      </section>
+
+      <!-- ===========================
+        Recent Users
+        =========================== -->
+
+      <section class="recent-users">
+        <div class="section-header">
+          <h2>Recent Users</h2>
+
+          <button>View All</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+
+              <th>Email</th>
+
+              <th>Role</th>
+
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody id="recentUsersBody">
+            <tr>
+              <td>Rahul Sharma</td>
+
+              <td>rahul@gmail.com</td>
+
+              <td>User</td>
+
+              <td><span class="status active">Active</span></td>
+            </tr>
+
+            <tr>
+              <td>Priya Das</td>
+
+              <td>priya@gmail.com</td>
+
+              <td>User</td>
+
+              <td><span class="status active">Active</span></td>
+            </tr>
+
+            <tr>
+              <td>Amit Roy</td>
+
+              <td>amit@gmail.com</td>
+
+              <td>Admin</td>
+
+              <td><span class="status active">Active</span></td>
+            </tr>
+
+            <tr>
+              <td>Sneha Paul</td>
+
+              <td>sneha@gmail.com</td>
+
+              <td>User</td>
+
+              <td><span class="status inactive">Blocked</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===========================
+        BOTTOM GRID
+        =========================== -->
+
+      <section class="bottom-grid">
+        <!-- Recent Activities -->
+
+        <div class="activities-card">
+          <h2>Recent Activities</h2>
+
+          <div class="activity-list" id="activityList"></div>
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="quick-actions">
+          <h2>Quick Actions</h2>
+
+          <a href="../Admin/food-management.html"
+            ><button>Add New Food</button></a
+          >
+
+          <a href="../Diet-Recommendation/diet.html"
+            ><button>Add Diet Plan</button></a
+          >
+
+          <button>View Feedback</button>
+
+          <button>Generate Report</button>
+        </div>
+      </section>
+
+      <!-- ===================================
+        USER MANAGEMENT
+        =================================== -->
+
+      <section class="user-management" id="userManagement">
+        <div class="section-header">
+          <h2>User Management</h2>
+
+          <button id="addUserBtn">
+            <i class="fa-solid fa-user-plus"></i>
+            Add User
+          </button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchUser" placeholder="Search user..." />
+        </div>
+
+        <table class="user-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+
+              <th>Email</th>
+
+              <th>Role</th>
+
+              <th>Status</th>
+
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="userTableBody">
+            <tr>
+              <td>Rahul Sharma</td>
+
+              <td>rahul@gmail.com</td>
+
+              <td>User</td>
+
+              <td>
+                <span class="status active"> Active </span>
+              </td>
+
+              <td>
+                <button class="edit-btn">Edit</button>
+
+                <button class="block-btn">Block</button>
+
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>Priya Das</td>
+
+              <td>priya@gmail.com</td>
+
+              <td>User</td>
+
+              <td>
+                <span class="status inactive"> Blocked </span>
+              </td>
+
+              <td>
+                <button class="edit-btn">Edit</button>
+
+                <button class="block-btn">Unblock</button>
+
+                <button class="delete-btn">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- =========================
+     ADD USER MODAL
+========================= -->
+
+    <div class="modal" id="userModal">
+      <div class="modal-box">
+        <h2>Add New User</h2>
+
+        <input type="text" id="userName" placeholder="Full Name" />
+
+        <input type="email" id="userEmail" placeholder="Email" />
+
+        <input type="password" id="userPassword" placeholder="Password" />
+
+        <select id="userRole">
+          <option>User</option>
+
+          <option>Admin</option>
+        </select>
+
+        <div class="modal-buttons">
+          <button id="saveUser">Save</button>
+
+          <button id="closeModal">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

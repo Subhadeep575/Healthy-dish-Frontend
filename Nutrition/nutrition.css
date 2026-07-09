@@ -1,0 +1,994 @@
+/* ====================================
+   GOOGLE FONT RESET
+==================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #ffffff;
+  padding: 6px;
+  color: #1f2937;
+}
+
+/* ====================================
+   PAGE WRAPPER
+==================================== */
+
+.page-wrapper {
+  /* max-width:1520px; */
+  margin: auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 32px;
+  padding: 20px;
+  background: #ffffff;
+}
+
+/* ====================================
+   HEADER
+==================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 20px 28px;
+  position: relative;
+}
+
+.logo-section {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.logo-icon {
+  color: #10a63b;
+  font-size: 40px;
+  margin-top: 4px;
+}
+
+.logo-text h1 {
+  font-size: 58px;
+  line-height: 1;
+  color: #10a63b;
+  font-weight: 800;
+}
+
+.logo-text p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #404040;
+}
+
+/* ====================================
+   NAVBAR
+==================================== */
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 48px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #111827;
+  font-size: 16px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #16a34a;
+}
+
+.active-link {
+  color: #16a34a !important;
+  font-weight: 600;
+}
+
+/* ====================================
+   BUTTON
+==================================== */
+
+.login-btn {
+  border: none;
+  background: #12a63a;
+  color: #fff;
+  border-radius: 40px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* ====================================
+   MOBILE MENU
+==================================== */
+
+.hamburger {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+/* ====================================
+   MAIN SECTION
+==================================== */
+
+.nutrition-section {
+  background: #f3f8f3;
+  border-radius: 28px;
+  padding: 40px 58px 38px;
+  position: relative;
+}
+
+/* ====================================
+   DECORATIVE LEAF
+==================================== */
+
+.leaf-decoration {
+  width: 150px;
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  opacity: 0.35;
+}
+
+/* ====================================
+   PAGE TITLE
+==================================== */
+
+.page-title {
+  font-size: 58px;
+  line-height: 1.1;
+  color: #045c34;
+  font-weight: 700;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.breadcrumb a {
+  text-decoration: none;
+  color: #145c37;
+  font-size: 17px;
+}
+
+.breadcrumb p {
+  color: #145c37;
+  font-size: 17px;
+}
+
+/* ====================================
+   TOP GRID
+==================================== */
+
+.top-grid {
+  margin-top: 35px;
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* ====================================
+   LEFT CARD
+==================================== */
+
+.info-card {
+  background: #ffffff;
+  border-radius: 22px;
+  min-height: 180px;
+  padding: 35px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+.info-card i{
+    font-size:45px;
+    color:#16a34a;
+    margin-bottom:20px;
+}
+
+.info-card p {
+  font-size: 21px;
+  line-height: 1.8;
+  color: #2f2f2f;
+  max-width: 400px;
+}
+.left-column {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
+}
+/* ====================================
+   IMAGE CARD
+==================================== */
+
+.food-image-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  height: 450px;
+}
+
+.food-image-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ====================================
+   FACT CARD
+==================================== */
+
+.fact-card {
+  background: #eef5e7;
+  border: 1px solid #dfe8d6;
+  border-radius: 22px;
+  min-height: 265px;
+  padding: 22px 30px;
+  position: relative;
+  margin-top: 22px;
+}
+
+.fact-card h3 {
+  color: #0b5d35;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.fact-card p {
+  color: #2f2f2f;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.plant-icon {
+  position: absolute;
+  bottom: 12px;
+  right: 22px;
+  color: #7dbd49;
+  font-size: 54px;
+}
+
+/* ====================================
+   HIGHLIGHT SECTION
+==================================== */
+
+.highlights-container {
+  margin-top: 28px;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 26px 40px 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.highlight-title {
+  font-size: 28px;
+  color: #065f36;
+  font-weight: 700;
+}
+
+/* ====================================
+   NUTRITION CARDS
+==================================== */
+
+.nutrition-cards {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+}
+
+.nutrition-card {
+  border: 1px solid #ebebeb;
+  border-radius: 20px;
+  text-align: center;
+  padding: 18px 15px;
+}
+
+.nutrition-card h4 {
+  color: #0d7d2f;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.value {
+  margin: 8px 0;
+  font-size: 22px;
+  color: #0d7d2f;
+  font-weight: 700;
+}
+
+.value span {
+  color: #7b7b7b;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.nutrition-card p {
+  color: #444;
+  font-size: 15px;
+}
+
+/* ====================================
+   TIP BAR
+==================================== */
+
+.tip-bar {
+  margin-top: 22px;
+  background: #eef5e8;
+  border-radius: 16px;
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.tip-icon {
+  min-width: 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #13a53a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.tip-bar p {
+  font-size: 15px;
+  color: #333;
+}
+
+.tip-bar strong {
+  color: #166534;
+}
+
+/* ====================================
+   FOOTER
+==================================== */
+
+.footer {
+  margin-top: 22px;
+  background: linear-gradient(90deg, #05351d, #05663b, #05351d);
+  border-radius: 26px;
+  padding: 28px 36px;
+  color: #fff;
+
+  display: grid;
+  grid-template-columns:
+    1.5fr
+    1fr
+    1fr
+    1fr
+    1fr;
+  gap: 30px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo i {
+  font-size: 34px;
+}
+
+.footer-logo h2 {
+  font-size: 32px;
+}
+
+.footer-brand p {
+  margin-top: 12px;
+}
+
+.footer-column h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 10px;
+}
+
+.footer-column a {
+  text-decoration: none;
+  color: #fff;
+  opacity: 0.95;
+}
+
+.footer-column a:hover {
+  opacity: 1;
+}
+
+/* ====================================
+   SOCIAL
+==================================== */
+
+.social-icons {
+  display: flex;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #065f36;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+/* ====================================
+   TABLET
+==================================== */
+
+@media (max-width: 1100px) {
+  .nav-links {
+    gap: 22px;
+  }
+
+  .top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nutrition-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ====================================
+   MOBILE
+==================================== */
+
+@media (max-width: 768px) {
+  .header {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .navbar {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .logo-text h1 {
+    font-size: 42px;
+  }
+
+  .nutrition-section {
+    padding: 30px 20px;
+  }
+
+  .page-title {
+    font-size: 42px;
+  }
+
+  .nutrition-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .tip-bar {
+    align-items: flex-start;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .leaf-decoration {
+    width: 90px;
+  }
+}
+
+/* ===========================
+   Food Search Section
+=========================== */
+
+.food-search-box {
+  background: white;
+
+  padding: 28px;
+
+  border-radius: 20px;
+
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 15px;
+}
+
+.food-search-box button:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(22,163,74,.3);
+
+}
+
+.food-search-box label {
+  width: 100%;
+  font-size: 18px;
+  font-weight: 600;
+  color: #0b5d3b;
+}
+
+.food-search-box input {
+  flex: 1;
+  min-width: 250px;
+  padding: 14px 18px;
+  border: 1px solid #d9d9d9;
+  border-radius: 10px;
+  outline: none;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.food-search-box input:focus {
+  border-color: #16a34a;
+  box-shadow: 0 0 5px rgba(22, 163, 74, 0.25);
+}
+
+.food-search-box button {
+  padding: 14px 28px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.food-search-box button:hover {
+  background: #0f8d3e;
+}
+
+/* ===========================
+   SEARCH SUGGESTIONS
+=========================== */
+
+.food-search-box{
+    position: relative;
+}
+
+.search-suggestions{
+    position: absolute;
+    top: 118px;
+    left: 0;
+    width: calc(100% - 130px);
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,.08);
+    overflow: hidden;
+    display: none;
+    z-index: 100;
+}
+
+.search-item{
+    padding:14px 18px;
+    cursor:pointer;
+    transition:.25s;
+    border-bottom:1px solid #eee;
+}
+
+.search-item:hover{
+    background:#eaf8ef;
+}
+
+/* ===================================
+   FOOD DETAILS SECTION
+=================================== */
+
+.food-details-grid{
+
+    margin-top:35px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:25px;
+
+}
+
+.details-card{
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+
+    transition:.3s;
+
+}
+
+.details-card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.details-card h3{
+
+    color:#0b5d3b;
+
+    margin-bottom:18px;
+
+}
+
+.details-card ul{
+
+    list-style:none;
+
+}
+
+.details-card li{
+
+    margin-bottom:12px;
+
+    padding:10px 12px;
+
+    background:#f4faf4;
+
+    border-left:4px solid #16a34a;
+
+    border-radius:8px;
+
+    font-size:15px;
+
+}
+
+@media(max-width:900px){
+
+    .food-details-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ===========================
+   VITAMINS
+=========================== */
+
+.vitamin-section{
+
+    margin-top:35px;
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+
+}
+
+.vitamin-section h2{
+
+    color:#0b5d3b;
+
+    margin-bottom:20px;
+
+}
+
+.vitamin-container{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+}
+
+.vitamin-badge{
+
+    background:#16a34a;
+
+    color:white;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-size:14px;
+
+    transition:.3s;
+
+}
+
+.vitamin-badge:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* ===========================
+   PROGRESS BAR
+=========================== */
+
+.progress-section{
+
+    margin-top:35px;
+
+    background:#fff;
+
+    padding:25px;
+
+    border-radius:20px;
+
+    box-shadow:0 4px 15px rgba(0,0,0,.05);
+
+}
+
+.progress-section h2{
+
+    color:#0b5d3b;
+
+    margin-bottom:25px;
+
+}
+
+.progress-item{
+
+    margin-bottom:20px;
+
+}
+
+.progress-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+
+}
+
+.progress-bar{
+
+    width:100%;
+
+    height:12px;
+
+    background:#e5e7eb;
+
+    border-radius:50px;
+
+    overflow:hidden;
+
+}
+
+.progress-fill{
+
+    width:0;
+
+    height:100%;
+
+    border-radius:50px;
+
+    background:linear-gradient(
+        90deg,
+        #16a34a,
+        #4ade80
+    );
+
+    transition:width 1.2s ease;
+
+}
+.progress-fill{
+
+    box-shadow:
+    0 0 12px rgba(34,197,94,.45);
+
+}
+.food-image-card img{
+    transition:.4s;
+}
+
+.food-image-card:hover img{
+    transform:scale(1.05);
+}
+
+
+/* ===========================
+Related Foods
+=========================== */
+
+.related-foods{
+    margin-top:30px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.related-foods h3{
+    color:#065f36;
+    margin-bottom:20px;
+}
+
+.related-food-list{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.related-item{
+
+    background:#eef8ef;
+    border:1px solid #d9edd9;
+    padding:12px 20px;
+    border-radius:30px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.related-item:hover{
+
+    background:#16a34a;
+    color:white;
+
+}
+
+.popular-foods{
+    margin-top:40px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.05);
+}
+
+.popular-foods h3{
+    color:#065f36;
+    margin-bottom:20px;
+}
+
+.popular-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+    gap:18px;
+}
+
+.popular-card{
+    border:1px solid #e5e7eb;
+    border-radius:15px;
+    padding:18px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+    background:#f3f8f3;
+}
+
+.popular-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+.popular-card img{
+    width:70px;
+    height:70px;
+    object-fit:cover;
+    border-radius:50%;
+    margin-bottom:10px;
+}
+
+.popular-card h4{
+    color:#166534;
+    font-size:17px;
+}
+
+/* ===========================
+Recent Searches
+=========================== */
+
+.recent-searches{
+    margin-top:30px;
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.recent-searches h3{
+    color:#065f36;
+    margin-bottom:18px;
+}
+
+.recent-search-list{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.recent-item{
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    background:#f3f8f3;
+
+    border:1px solid #d9e9d9;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.recent-item:hover{
+
+    background:#16a34a;
+
+    color:white;
+
+}
+.popular-card:hover{
+
+    background:#16a34a;
+
+    color:white;
+
+}

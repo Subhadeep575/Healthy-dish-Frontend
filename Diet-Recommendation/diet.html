@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy dish | AI Diet Recommendation</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="diet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../config.js" defer></script>
+    <script src="diet.js" defer></script>
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <!-- ================================= -->
+      <!-- HEADER -->
+      <!-- ================================= -->
+
+      <header class="header">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <div class="logo-text">
+            <h1>Healthy dish</h1>
+            <p>Healthy. Natural. Smart.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================================= -->
+      <!-- MAIN SECTION -->
+      <!-- ================================= -->
+
+      <main class="diet-section">
+        <!-- Decorative Leaf -->
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png"
+          alt=""
+          class="leaf-decoration"
+        />
+
+        <!-- PAGE TITLE -->
+
+        <h2 class="page-title">AI Diet Recommendation</h2>
+
+        <!-- BREADCRUMB -->
+
+        <div class="breadcrumb">
+          <a href="../">Home</a>
+
+          <span>
+            <i class="fa-solid fa-angle-right"></i>
+          </span>
+
+          <p>Diet Recommendation</p>
+        </div>
+
+        <!-- ================================= -->
+        <!-- TOP GRID -->
+        <!-- ================================= -->
+
+        <div class="top-grid">
+          <!-- FORM CARD -->
+
+          <div class="form-card">
+            <h3>Get Your Personalized Diet Plan</h3>
+
+            <!-- Row 1 -->
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input
+                  type="text"
+                  id="fullName"
+                  placeholder="Enter your name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="Age" />
+              </div>
+
+              <div class="form-group">
+                <label>Gender</label>
+
+                <select id="gender">
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+
+            <div class="form-row second-row">
+              <div class="form-group">
+                <label>Height (cm)</label>
+
+                <input type="number" id="height" placeholder="170" />
+              </div>
+
+              <div class="form-group">
+                <label>Weight (kg)</label>
+
+                <input type="number" id="weight" placeholder="65" />
+              </div>
+            </div>
+
+            <!-- Goal -->
+
+            <div class="form-group activity-group">
+              <label>Your Goal</label>
+
+              <select id="goal">
+                <option>-- Select Goal --</option>
+
+                <option>Weight Loss</option>
+                <option>Weight Gain</option>
+                <option>Maintenance</option>
+              </select>
+            </div>
+
+            <!-- Dietary Preference -->
+
+            <div class="form-group activity-group">
+              <label>Dietary Preference</label>
+
+              <select id="dietPreference">
+                <option>-- Select Preference --</option>
+
+                <option>Vegetarian</option>
+
+                <option>Non-Vegetarian</option>
+
+                <option>Vegan</option>
+              </select>
+            </div>
+
+            <!-- Activity Level -->
+
+            <div class="form-group activity-group">
+              <label>Activity Level</label>
+
+              <select id="activity">
+                <option>-- Select Activity Level --</option>
+
+                <option>Sedentary</option>
+
+                <option>Moderately Active</option>
+
+                <option>Active</option>
+              </select>
+            </div>
+
+            <!-- Health Information -->
+
+            <div class="health-box">
+              <label class="health-title"> Health Information </label>
+
+              <div class="health-options">
+                <label>
+                  <input type="checkbox" id="diabetes" />
+                  Diabetes
+                </label>
+
+                <label>
+                  <input type="checkbox" id="hypertension" />
+                  Hypertension
+                </label>
+
+                <label>
+                  <input type="checkbox" id="thyroid" />
+                  Thyroid
+                </label>
+                <label>
+                  <input type="checkbox" id="sugar" />
+                  Sugar
+                </label>
+
+                <label>
+                  <input type="checkbox" id="obesity" />
+                  Obesity
+                </label>
+
+                <label>
+                  <input type="checkbox" id="none" />
+                  None
+                </label>
+              </div>
+            </div>
+
+            <!-- Button -->
+
+            <button class="generate-btn" id="generateDietBtn">
+              <i class="fa-solid fa-utensils"></i>
+              Generate My Diet Plan
+            </button>
+
+            <div class="loading-box" id="loadingBox">
+              <div class="loader"></div>
+
+              <h3>AI is analyzing your health profile...</h3>
+
+              <p>Please wait a few seconds.</p>
+            </div>
+          </div>
+
+          <!-- RIGHT INFO -->
+
+          <div class="info-panel">
+            <div class="illustration-box">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+                alt="Diet Planner"
+              />
+            </div>
+
+            <div class="feature-list">
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Personalized for your goals </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> AI-powered recommendations </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Balanced nutrition </span>
+              </div>
+
+              <div class="feature-item">
+                <i class="fa-solid fa-circle-check"></i>
+
+                <span> Easy & healthy meal plans </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================================= -->
+        <!-- SAMPLE MEAL PLAN -->
+        <!-- ================================= -->
+
+        <section class="meal-section">
+          <h3>Sample Meal Plan</h3>
+
+          <div class="meal-grid">
+            <!-- BREAKFAST -->
+
+            <div class="meal-card">
+              <img
+                src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop"
+                alt="Breakfast"
+              />
+
+              <div class="meal-content">
+                <span class="meal-type"> Breakfast </span>
+
+                <h4>Oats with Fruits</h4>
+
+                <p>350 kcal</p>
+              </div>
+            </div>
+
+            <!-- LUNCH -->
+
+            <div class="meal-card">
+              <img
+                src="https://images.unsplash.com/photo-1547592180-85f173990554?q=80&w=800&auto=format&fit=crop"
+                alt="Lunch"
+              />
+
+              <div class="meal-content">
+                <span class="meal-type"> Lunch </span>
+
+                <h4>Quinoa Salad</h4>
+
+                <p>450 kcal</p>
+              </div>
+            </div>
+
+            <!-- DINNER -->
+
+            <div class="meal-card">
+              <img
+                src="https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop"
+                alt="Dinner"
+              />
+
+              <div class="meal-content">
+                <span class="meal-type"> Dinner </span>
+
+                <h4>Tofu Stir Fry</h4>
+
+                <p>400 kcal</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================= -->
+        <!-- GENERATED RESULT -->
+        <!-- ================================= -->
+
+        <div class="report-actions">
+          <button id="printReportBtn" class="print-btn">🖨 Print Report</button>
+
+          <button id="downloadPdfBtn" class="download-btn">
+            📥 Download PDF
+          </button>
+          <section class="result-section" id="resultSection"></section>
+          <section class="history-section">
+            <h2 class="history-title">🕒 Recent Diet Plans</h2>
+
+            <div id="dietHistory" class="history-grid">
+              <p class="history-loading">No Diet History Found.</p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- ================================= -->
+      <!-- FOOTER -->
+      <!-- ================================= -->
+
+      <footer class="footer">
+        <div class="footer-column footer-brand">
+          <div class="footer-logo">
+            <i class="fa-solid fa-leaf"></i>
+
+            <h2>Healthy dish</h2>
+          </div>
+
+          <p>Healthy. Natural. Smart.</p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+
+            <li><a href="../Calculator/calculator.html">Calculator</a></li>
+
+            <li><a href="#">Diet Recommendation</a></li>
+
+            <li><a href="../Nutrition/nutrition.html">Nutrition</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Company</h3>
+
+          <ul>
+            <li><a href="../About-Us/about.html">About Us</a></li>
+
+            <li><a href="../contact-us/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Support</h3>
+
+          <ul>
+            <li><a href="#">FAQ</a></li>
+
+            <li><a href="#">Privacy Policy</a></li>
+
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Follow Us</h3>
+
+          <div class="social-icons">
+            <a href="#">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-pinterest-p"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

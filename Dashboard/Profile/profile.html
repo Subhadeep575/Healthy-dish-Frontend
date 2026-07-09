@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Healthy dish | My Profile</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="profile.css" />
+    <script src="../config.js" defer></script>
+    <script src="profile.js" defer></script>
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- ================= Sidebar ================= -->
+
+      <aside class="sidebar">
+        <div class="logo">
+          <i class="fa-solid fa-leaf"></i>
+          <h2>Healthy dish</h2>
+        </div>
+
+        <ul>
+          <a href="../dashboard.html">
+            <li>
+              <i class="fa-solid fa-house"></i>
+              Dashboard
+            </li></a
+          >
+
+          <li>
+            <i class="fa-solid fa-calculator"></i>
+            <a href="../../Calculator/calculator.html">Calculator</a>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-utensils"></i>
+            <a href="../../Diet-Recommendation/diet.html">
+              Diet Recommendation
+            </a>
+          </li>
+
+          <li>
+            <i class="fa-solid fa-apple-whole"></i>
+            <a href="../../Nutrition/nutrition.html"> Nutrition </a>
+          </li>
+
+          <li class="active">
+            <i class="fa-solid fa-user"></i>
+            Profile
+          </li>
+
+          <li id="logoutBtn">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Logout
+          </li>
+        </ul>
+      </aside>
+
+      <!-- ================= Main Content ================= -->
+
+      <main class="main-content">
+        <header>
+          <h1>My Profile 👤</h1>
+
+          <p>Manage your personal and health information.</p>
+        </header>
+
+        <form id="profileForm">
+          <!-- ================= Personal Information ================= -->
+
+          <div class="card">
+            <h2>Personal Information</h2>
+
+            <div class="grid">
+              <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter Full Name" />
+              </div>
+
+              <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter Email" />
+              </div>
+
+              <div class="input-group">
+                <label>Phone Number</label>
+                <input
+                  type="text"
+                  id="phone"
+                  placeholder="Enter Phone Number"
+                />
+              </div>
+
+              <div class="input-group">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" />
+              </div>
+
+              <div class="input-group">
+                <label>Gender</label>
+
+                <select id="gender">
+                  <option value="">Select Gender</option>
+
+                  <option>Male</option>
+
+                  <option>Female</option>
+
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= Physical Information ================= -->
+
+          <div class="card">
+            <h2>Physical Information</h2>
+
+            <div class="grid">
+              <div class="input-group">
+                <label>Height (cm)</label>
+
+                <input type="number" id="height" />
+              </div>
+
+              <div class="input-group">
+                <label>Weight (kg)</label>
+
+                <input type="number" id="weight" />
+              </div>
+
+              <div class="input-group">
+                <label>BMI</label>
+
+                <input type="text" id="bmi" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= Health Information ================= -->
+
+          <div class="card">
+            <h2>Health Information</h2>
+
+            <div class="grid">
+              <div class="input-group">
+                <label>Disease</label>
+
+                <select id="disease">
+                  <option>None</option>
+                  <option>Diabetes</option>
+                  <option>Hypertension</option>
+                  <option>Thyroid</option>
+                  <option>Obesity</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Activity Level</label>
+
+                <select id="activity">
+                  <option>Sedentary</option>
+                  <option>Lightly Active</option>
+                  <option>Moderately Active</option>
+                  <option>Very Active</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Goal</label>
+
+                <select id="goal">
+                  <option>Weight Loss</option>
+                  <option>Weight Gain</option>
+                  <option>Maintain Weight</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label>Food Preference</label>
+
+                <select id="foodPreference">
+                  <option>Vegetarian</option>
+                  <option>Non-Vegetarian</option>
+                  <option>Vegan</option>
+                </select>
+              </div>
+
+              <div class="input-group full-width">
+                <label>Allergies</label>
+
+                <textarea
+                  id="allergies"
+                  rows="4"
+                  placeholder="Milk, Peanut, Soy etc."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================= Button ================= -->
+
+          <button type="submit" class="save-btn">
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Profile
+          </button>
+        </form>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Healthy dish Login</title>
+    <link rel="stylesheet" href="login.css" />
+    <script src="../config.js" defer></script>
+
+    <script src="login.js" defer></script>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="left-side">
+        <h1>Welcome Back!</h1>
+        <p>
+          Login to continue your healthy journey and get personalized diet
+          recommendations.
+        </p>
+
+        <div class="food-image">
+          <!-- <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600" alt=""> -->
+          <img src="../images/loginImg.png" alt="" />
+        </div>
+      </div>
+
+      <div class="right-side">
+        <h2>Login</h2>
+
+        <form id="loginForm">
+          <div class="input-group">
+            <label>Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+
+            <div class="password-box">
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              />
+              <span id="togglePassword">👁</span>
+            </div>
+          </div>
+
+          <a href="#" class="forgot">Forgot Password?</a>
+
+          <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <div class="divider">
+          <span>Or continue with</span>
+        </div>
+
+        <div class="social-login">
+          <button>Google</button>
+          <button>Facebook</button>
+        </div>
+
+        <p class="signup-text">
+          Don't have an account?
+          <a href="../sign-Up/signUp.html">Sign Up</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

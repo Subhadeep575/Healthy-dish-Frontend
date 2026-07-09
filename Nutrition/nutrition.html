@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Healthy dish | Nutrition Insights</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="nutrition.css" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="../config.js" defer></script>
+    <script src="nutrition.js" defer></script>
+  </head>
+  <body>
+    <!-- ========================= -->
+    <!-- MAIN WRAPPER -->
+    <!-- ========================= -->
+
+    <div class="page-wrapper">
+      <!-- ========================= -->
+      <!-- HEADER -->
+      <!-- ========================= -->
+
+      <header class="header">
+        <div class="logo-section">
+          <div class="logo-icon">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <div class="logo-text">
+            <h1>Healthy dish</h1>
+            <p>Healthy. Natural. Smart.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- ========================= -->
+      <!-- NUTRITION SECTION -->
+      <!-- ========================= -->
+
+      <section class="nutrition-section">
+        <!-- Decorative Leaves -->
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png"
+          alt=""
+          class="leaf-decoration"
+        />
+
+        <!-- Title -->
+
+        <h2 class="page-title">Nutrition Insights</h2>
+
+        <!-- Breadcrumb -->
+
+        <div class="breadcrumb">
+          <a href="../index.html">Home</a>
+
+          <span>
+            <i class="fa-solid fa-angle-right"></i>
+          </span>
+
+          <p>Nutrition</p>
+        </div>
+
+        <!-- ========================= -->
+        <!-- TOP GRID -->
+        <!-- ========================= -->
+
+        <div class="top-grid">
+          <!-- LEFT CARD -->
+          <div class="left-column">
+            <div class="food-search-box">
+              <label for="foodSearch"
+                ><i class="fa-solid fa-magnifying-glass"></i> Search Food</label
+              >
+
+              <input
+                type="text"
+                id="foodSearch"
+                placeholder=" Search foods like Apple, Paneer, Banana..."
+              />
+              <div id="searchSuggestions" class="search-suggestions"></div>
+
+              <button id="searchFoodBtn">Search</button>
+            </div>
+
+            <div class="info-card">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <p id="foodDescription">
+                Make informed food choices with detailed nutrition information.
+              </p>
+            </div>
+          </div>
+
+          <!-- CENTER IMAGE -->
+
+          <div class="food-image-card">
+            <img
+              id="foodImage"
+              src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop"
+              alt="Food"
+            />
+          </div>
+
+          <div class="progress-section">
+            <h2>Nutrition Breakdown</h2>
+
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>Protein</span>
+                <span id="proteinPercent">0%</span>
+              </div>
+
+              <div class="progress-bar">
+                <div id="proteinBar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>Carbohydrates</span>
+                <span id="carbsPercent">0%</span>
+              </div>
+
+              <div class="progress-bar">
+                <div id="carbsBar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>Fat</span>
+                <span id="fatPercent">0%</span>
+              </div>
+
+              <div class="progress-bar">
+                <div id="fatBar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="progress-item">
+              <div class="progress-header">
+                <span>Fiber</span>
+                <span id="fiberPercent">0%</span>
+              </div>
+
+              <div class="progress-bar">
+                <div id="fiberBar" class="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT CARD -->
+          <div class="fact-card">
+            <h3>Did you know?</h3>
+
+            <p id="foodTip">
+              A balanced plant-based diet can improve overall health and reduce
+              the risk of chronic diseases.
+            </p>
+
+            <div class="plant-icon">
+              <i class="fa-solid fa-seedling"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================= -->
+        <!-- HIGHLIGHTS -->
+        <!-- ========================= -->
+
+        <div class="highlights-container">
+          <h3 class="highlight-title">Nutritional Highlights</h3>
+
+          <!-- CARDS -->
+
+          <div class="nutrition-cards">
+            <!-- CARD 1 -->
+
+            <div class="nutrition-card">
+              <h4>Calories</h4>
+
+              <div class="value">
+                <span id="caloriesValue">250</span>
+
+                <span>kcal</span>
+              </div>
+
+              <p>Energy</p>
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="nutrition-card">
+              <h4>Protein</h4>
+
+              <div class="value"><span id="proteinValue">18</span> g</div>
+
+              <p>Builds & Repairs</p>
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="nutrition-card">
+              <h4>Carbs</h4>
+
+              <div class="value"><span id="carbsValue">28</span> g</div>
+
+              <p>Energy Source</p>
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="nutrition-card">
+              <h4>Fats</h4>
+
+              <div class="value"><span id="fatValue">8</span> g</div>
+
+              <p>Healthy Fats</p>
+            </div>
+
+            <!-- CARD 5 -->
+
+            <div class="nutrition-card">
+              <h4>Fiber</h4>
+
+              <div class="value"><span id="fiberValue">6</span> g</div>
+
+              <p>Good for Digestion</p>
+            </div>
+          </div>
+
+          <!-- TIP BAR -->
+
+          <div class="tip-bar">
+            <div class="tip-icon">
+              <i class="fa-solid fa-star"></i>
+            </div>
+
+            <p>
+              <strong>Tip:</strong>
+
+              Choose whole foods, stay hydrated, and maintain a balanced diet
+              for a healthier you!
+            </p>
+          </div>
+        </div>
+
+        <div class="popular-foods">
+          <h3>Popular Foods</h3>
+
+          <div id="popularFoodsContainer" class="popular-grid"></div>
+        </div>
+
+        <!-- ================================= -->
+        <!-- FOOD DETAILS SECTION -->
+        <!-- ================================= -->
+
+        <div class="food-details-grid">
+          <!-- Health Benefits -->
+
+          <div class="details-card">
+            <h3>✅ Health Benefits</h3>
+
+            <ul id="benefitsList">
+              <li>Search a food to view its benefits.</li>
+            </ul>
+          </div>
+
+          <!-- Foods to Avoid -->
+
+          <div class="details-card">
+            <h3>⚠️ Foods to Avoid</h3>
+
+            <ul id="avoidList">
+              <li>Search a food to view recommendations.</li>
+            </ul>
+          </div>
+
+          <!-- Healthy Alternatives -->
+
+          <div class="details-card">
+            <h3>🥗 Healthy Alternatives</h3>
+
+            <ul id="alternativeList">
+              <li>Search a food to view alternatives.</li>
+            </ul>
+          </div>
+        </div>
+        <!-- ===========================
+        VITAMINS & MINERALS
+        =========================== -->
+
+        <div class="vitamin-section">
+          <h2>🧬 Vitamins & Minerals</h2>
+
+          <div id="vitaminContainer" class="vitamin-container">
+            <span class="vitamin-badge">Search a food</span>
+          </div>
+        </div>
+
+        <!-- ===========================
+        NUTRITION PROGRESS
+        =========================== -->
+
+        <!-- <div class="progress-section">
+          <h2>Nutrition Breakdown</h2>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Protein</span>
+              <span id="proteinPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="proteinBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Carbohydrates</span>
+              <span id="carbsPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="carbsBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Fat</span>
+              <span id="fatPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="fatBar" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="progress-item">
+            <div class="progress-header">
+              <span>Fiber</span>
+              <span id="fiberPercent">0%</span>
+            </div>
+
+            <div class="progress-bar">
+              <div id="fiberBar" class="progress-fill"></div>
+            </div>
+          </div>
+        </div> -->
+      </section>
+
+      <!-- =========================
+      Related Foods
+      ========================= -->
+
+      <div class="related-foods">
+        <h3>You May Also Like</h3>
+
+        <div id="relatedFoods" class="related-food-list"></div>
+      </div>
+
+      <!-- =========================
+      Recent Searches
+      ========================= -->
+
+      <div class="recent-searches">
+        <h3>Recent Searches</h3>
+
+        <div id="recentSearchList" class="recent-search-list"></div>
+      </div>
+
+      <!-- ========================= -->
+      <!-- FOOTER -->
+      <!-- ========================= -->
+
+      <footer class="footer">
+        <!-- LOGO -->
+
+        <div class="footer-column footer-brand">
+          <div class="footer-logo">
+            <i class="fa-solid fa-leaf"></i>
+
+            <h2>Healthy dish</h2>
+          </div>
+
+          <p>Healthy. Natural. Smart.</p>
+        </div>
+
+        <!-- QUICK LINKS -->
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+
+            <li><a href="../Calculator/calculator.html">Calculator</a></li>
+
+            <li><a href="../Diet-Recommendation/diet.html">Diet Recommendation</a></li>
+
+            <li><a href="#">Nutrition</a></li>
+          </ul>
+        </div>
+
+        <!-- COMPANY -->
+
+        <div class="footer-column">
+          <h3>Company</h3>
+
+          <ul>
+            <li><a href="../About-Us/about.html">About Us</a></li>
+
+            <li><a href="../contact-us/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- SUPPORT -->
+
+        <div class="footer-column">
+          <h3>Support</h3>
+
+          <ul>
+            <li><a href="#">FAQ</a></li>
+
+            <li><a href="#">Privacy Policy</a></li>
+
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- SOCIAL -->
+
+        <div class="footer-column">
+          <h3>Follow Us</h3>
+
+          <div class="social-icons">
+            <a href="#">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-twitter"></i>
+            </a>
+
+            <a href="#">
+              <i class="fa-brands fa-pinterest-p"></i>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
